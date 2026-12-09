@@ -48,10 +48,10 @@ object StudyReminder {
     fun showNotification(context: Context,test: Boolean = false): Boolean {
         if (!canNotify(context)) return false
         val manager = (context.getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
-        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel(CHANNEL,"Напоминания об обучении",NotificationManager.IMPORTANCE_DEFAULT))
+        if (Build.VERSION.SDK_INT >= 26) manager.createNotificationChannel(NotificationChannel(CHANNEL,context.getString(R.string.reminders),NotificationManager.IMPORTANCE_DEFAULT))
         val open = PendingIntent.getActivity(context,42,Intent(context,MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP),PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
         val builder = if (Build.VERSION.SDK_INT >= 26) Notification.Builder(context,CHANNEL) else Notification.Builder(context)
-        val notification = builder.setSmallIcon(R.drawable.ic_notification).setContentTitle("SQL-тренажёр").setContentText(if(test) "Проверка уведомлений. Всё работает!" else "Пора закрепить знания SQL! Решите несколько заданий.").setContentIntent(open).setAutoCancel(true).build()
+        val notification = builder.setSmallIcon(R.drawable.ic_notification).setContentTitle(context.getString(R.string.app_name)).setContentText(if(test) context.getString(R.string.notif_test_text) else context.getString(R.string.notif_study_text)).setContentIntent(open).setAutoCancel(true).build()
         return try { manager.notify(if(test) 43 else 42,notification); true } catch (_: SecurityException) { false }
     }
     fun onReceive(context: Context,intent: Intent) {

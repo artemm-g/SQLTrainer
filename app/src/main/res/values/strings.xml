@@ -4,7 +4,7 @@
     <string name="hint">Подсказка</string><string name="show_options">Показать варианты</string><string name="hide_options">Скрыть варианты</string>
     <string name="solution">Показать решение</string><string name="retry">Попробовать снова</string><string name="next">Следующее задание</string>
     <string name="home">На главный экран</string><string name="schema">Учебная база</string><string name="settings">Настройки</string>
-    <string name="author_text">Индивидуальный проект на тему «SQL-тренажёр» по дисциплине «МДК.01.03 Разработка мобильных приложений».\n\nПроект подготовил студент Гомазков Артём Владимирович группы 405ИС-23.\n\nРуководитель проекта: Кусков Фёдор Витальевич.</string>
+    <string name="author_text">Индивидуальный проект на тему «SQL-тренажёр» по дисциплине «МДК.01.03. Разработка мобильных приложений».\n\nПроект подготовил студент Гомазков Артём Владимирович группы 405-ИС-23.\n\nРуководитель проекта: Кусков Фёдор Витальевич.</string>
     <string name="query_hint">Введите SQL-запрос…</string><string name="correct">Верно!</string><string name="incorrect">Ошибка:</string>
     <string name="result">Результат</string><string name="completed">Пройдено %1$d из 9 тем</string><string name="task_title">Задание %1$d/%2$d</string>
     <string name="search">Поиск темы</string><string name="skip">Пропустить задание</string>

@@ -43,11 +43,12 @@ Android Studio: Build → Build Bundle(s) / APK(s) → Build APK(s) (назва�
 
 ## Архитектура
 
-Одна Activity с отдельными экранами и View Binding. Слои разделены по пакетам:
+Две Activity (`MainActivity` — основной функционал, `AboutActivity` — информация об авторе, открывается явным Intent по кнопке «i») и View Binding с backing property. Слои разделены по пакетам:
 
 | Пакет/путь | Назначение |
 |---|---|
 | `ui/MainActivity.kt` | UI, состояния экранов, навигация |
+| `ui/AboutActivity.kt` | Экран «Об авторе» (ConstraintLayout, кнопка «Назад» → `finish()`) |
 | `ui/SqlHighlighter.kt` | Подсветка запросов |
 | `data/Models.kt` | Модели тем, заданий и результатов |
 | `data/TopicRepository.kt` | Загрузка JSON из assets |
