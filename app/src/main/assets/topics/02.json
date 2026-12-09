@@ -1,0 +1,181 @@
+{
+  "id": 2,
+  "title": "WHERE",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "WHERE фильтрует строки до вывода результата. Условие должно быть истинным для каждой оставшейся записи. Числа пишутся без кавычек, текст — в одинарных кавычках. NULL обозначает отсутствие значения, а не пустую строку."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT поля FROM таблица WHERE условие;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Оставляем зарплаты выше заданного числа.",
+      "code": "SELECT * FROM employees WHERE salary > 50000;"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Сравниваем строковое значение отдела.",
+      "code": "SELECT * FROM employees WHERE department = 'IT';"
+    },
+    {
+      "title": "Пример 3",
+      "text": "AND требует выполнения обоих условий.",
+      "code": "SELECT name FROM employees WHERE age >= 25 AND salary > 70000;"
+    },
+    {
+      "title": "Пример 4",
+      "text": "IS NULL проверяет отсутствие электронной почты.",
+      "code": "SELECT name FROM customers WHERE email IS NULL;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "Не пишите AND вместо WHERE. Для NULL используйте IS NULL, а не = NULL. AND имеет приоритет над OR: применяйте скобки. BETWEEN включает обе границы."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "> и < исключают границу, >= и <= включают. IN — список, LIKE — шаблон (% любая длина, _ один символ)."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "2_1",
+      "question": "Выберите сотрудников с зарплатой строго больше 75000.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT * FROM employees AND salary > 75000",
+        "SELECT * FROM employees WHERE salary >= 75000",
+        "SELECT * FROM employees WHERE salary < 75000",
+        "SELECT * FROM employees WHERE salary > 75000"
+      ],
+      "correctSql": "SELECT * FROM employees WHERE salary > 75000",
+      "hint": "Используйте >, а не >=.",
+      "explanation": "Используйте >, а не >=.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_2",
+      "question": "Выберите всех сотрудников из отдела IT.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT * FROM employees WHERE department = IT",
+        "SELECT * FROM employees WHERE department != 'IT'",
+        "SELECT * FROM employees WHERE department = 'IT'",
+        "SELECT * FROM employees AND department = 'IT'"
+      ],
+      "correctSql": "SELECT * FROM employees WHERE department = 'IT'",
+      "hint": "Текст IT заключите в одинарные кавычки.",
+      "explanation": "Текст IT заключите в одинарные кавычки.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_3",
+      "question": "Выведите имена сотрудников с возрастом от 25 до 30 включительно.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees WHERE age > 25 AND age < 30",
+        "SELECT name FROM employees WHERE age >= 25 OR age <= 30",
+        "SELECT name FROM employees WHERE age BETWEEN 30 AND 25",
+        "SELECT name FROM employees WHERE age BETWEEN 25 AND 30"
+      ],
+      "correctSql": "SELECT name FROM employees WHERE age BETWEEN 25 AND 30",
+      "hint": "BETWEEN включает оба края.",
+      "explanation": "BETWEEN включает оба края.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_4",
+      "question": "Выведите имена клиентов без email.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM customers WHERE email IS NOT NULL",
+        "SELECT name FROM customers WHERE email = ''",
+        "SELECT name FROM customers WHERE email IS NULL",
+        "SELECT name FROM customers WHERE email = NULL"
+      ],
+      "correctSql": "SELECT name FROM customers WHERE email IS NULL",
+      "hint": "Проверяйте NULL через IS NULL.",
+      "explanation": "Проверяйте NULL через IS NULL.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_5",
+      "question": "Выведите name товаров с нулевым остатком.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM products WHERE stock > 0",
+        "SELECT * FROM products WHERE stock = 0",
+        "SELECT name FROM products WHERE stock = 0",
+        "SELECT name FROM products WHERE price = 0"
+      ],
+      "correctSql": "SELECT name FROM products WHERE stock = 0",
+      "hint": "Фильтруйте stock по равенству нулю.",
+      "explanation": "Фильтруйте stock по равенству нулю.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_6",
+      "question": "Выведите name сотрудников отделов IT или HR.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees WHERE department IN ('Sales','HR')",
+        "SELECT name FROM employees WHERE department IN ('IT', 'HR')",
+        "SELECT name FROM employees WHERE department = 'IT, HR'",
+        "SELECT name FROM employees WHERE department = 'IT' AND department = 'HR'"
+      ],
+      "correctSql": "SELECT name FROM employees WHERE department IN ('IT', 'HR')",
+      "hint": "IN принимает список строк.",
+      "explanation": "IN принимает список строк.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_7",
+      "question": "Выведите name клиентов, чьё имя начинается на А (кириллица).",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM customers WHERE name LIKE 'Б%'",
+        "SELECT name FROM customers WHERE name LIKE 'А%'",
+        "SELECT name FROM customers WHERE name LIKE '%А'",
+        "SELECT name FROM customers WHERE name = 'А'"
+      ],
+      "correctSql": "SELECT name FROM customers WHERE name LIKE 'А%'",
+      "hint": "Процент после буквы означает любое продолжение.",
+      "explanation": "Процент после буквы означает любое продолжение.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "2_8",
+      "question": "Выведите name и salary сотрудников IT с зарплатой не меньше 90000.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name, salary FROM employees WHERE department = 'IT' OR salary >= 90000",
+        "SELECT name, salary FROM employees WHERE department = 'HR' AND salary >= 90000",
+        "SELECT name, salary FROM employees WHERE department = 'IT' AND salary > 90000",
+        "SELECT name, salary FROM employees WHERE department = 'IT' AND salary >= 90000"
+      ],
+      "correctSql": "SELECT name, salary FROM employees WHERE department = 'IT' AND salary >= 90000",
+      "hint": "Объедините два условия через AND.",
+      "explanation": "Объедините два условия через AND.",
+      "checkSql": "",
+      "orderMatters": false
+    }
+  ]
+}

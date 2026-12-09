@@ -1,0 +1,181 @@
+{
+  "id": 3,
+  "title": "ORDER BY и LIMIT",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "Без ORDER BY база не обещает определённый порядок строк. ORDER BY сортирует по одному или нескольким ключам. LIMIT ограничивает число строк после сортировки, OFFSET пропускает строки. При равных значениях добавьте второй ключ, например id."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT поля FROM таблица ORDER BY поле ASC|DESC LIMIT число OFFSET число;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "ASC — по возрастанию (по умолчанию).",
+      "code": "SELECT name, salary FROM employees ORDER BY salary ASC, id ASC;"
+    },
+    {
+      "title": "Пример 2",
+      "text": "DESC — по убыванию.",
+      "code": "SELECT name, price FROM products ORDER BY price DESC;"
+    },
+    {
+      "title": "Пример 3",
+      "text": "LIMIT берёт первые три строки после сортировки.",
+      "code": "SELECT name FROM products ORDER BY price DESC LIMIT 3;"
+    },
+    {
+      "title": "Пример 4",
+      "text": "OFFSET пропускает первые две записи.",
+      "code": "SELECT name FROM employees ORDER BY id LIMIT 3 OFFSET 2;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "LIMIT располагается после ORDER BY. Не сортируйте по неправильному полю. При одинаковых зарплатах без второго ключа порядок может различаться."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "WHERE → ORDER BY → LIMIT → OFFSET. ASC вверх, DESC вниз. Для равных значений добавьте id ASC."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "3_1",
+      "question": "Выведите name, price товаров от дешёвых к дорогим.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name, price FROM products ORDER BY id",
+        "SELECT name, price FROM products ORDER BY price DESC",
+        "SELECT name, price FROM products ORDER BY price ASC",
+        "SELECT name, price FROM products"
+      ],
+      "correctSql": "SELECT name, price FROM products ORDER BY price ASC",
+      "hint": "ASC означает возрастание.",
+      "explanation": "ASC означает возрастание.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_2",
+      "question": "Выведите name трёх самых дорогих товаров.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM products ORDER BY price ASC LIMIT 3",
+        "SELECT name FROM products LIMIT 3",
+        "SELECT name FROM products ORDER BY price DESC LIMIT 3",
+        "SELECT name FROM products ORDER BY price DESC LIMIT 4"
+      ],
+      "correctSql": "SELECT name FROM products ORDER BY price DESC LIMIT 3",
+      "hint": "Сначала DESC, затем LIMIT 3.",
+      "explanation": "Сначала DESC, затем LIMIT 3.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_3",
+      "question": "Выведите name сотрудников по убыванию возраста.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees ORDER BY age",
+        "SELECT name FROM employees ORDER BY salary DESC",
+        "SELECT name FROM employees ORDER BY id DESC",
+        "SELECT name FROM employees ORDER BY age DESC"
+      ],
+      "correctSql": "SELECT name FROM employees ORDER BY age DESC",
+      "hint": "Сортируйте по age DESC.",
+      "explanation": "Сортируйте по age DESC.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_4",
+      "question": "Выведите name двух клиентов после первых двух по id.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM customers ORDER BY id LIMIT 2 OFFSET 2",
+        "SELECT name FROM customers ORDER BY id LIMIT 2",
+        "SELECT name FROM customers ORDER BY id LIMIT 2 OFFSET 1",
+        "SELECT name FROM customers ORDER BY id DESC LIMIT 2 OFFSET 2"
+      ],
+      "correctSql": "SELECT name FROM customers ORDER BY id LIMIT 2 OFFSET 2",
+      "hint": "LIMIT 2 OFFSET 2.",
+      "explanation": "LIMIT 2 OFFSET 2.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_5",
+      "question": "Выведите name, salary по убыванию salary, при равенстве — id по возрастанию.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name, salary FROM employees ORDER BY salary DESC, id ASC",
+        "SELECT name, salary FROM employees ORDER BY salary ASC, id ASC",
+        "SELECT name, salary FROM employees ORDER BY salary DESC, id DESC",
+        "SELECT name, salary FROM employees ORDER BY id ASC"
+      ],
+      "correctSql": "SELECT name, salary FROM employees ORDER BY salary DESC, id ASC",
+      "hint": "Два ключа сортировки разделяются запятой.",
+      "explanation": "Два ключа сортировки разделяются запятой.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_6",
+      "question": "Выведите name самого молодого сотрудника.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees ORDER BY id LIMIT 1",
+        "SELECT name FROM employees ORDER BY age DESC LIMIT 1",
+        "SELECT name FROM employees ORDER BY age ASC LIMIT 2",
+        "SELECT name FROM employees ORDER BY age ASC LIMIT 1"
+      ],
+      "correctSql": "SELECT name FROM employees ORDER BY age ASC LIMIT 1",
+      "hint": "Меньший возраст первым, LIMIT 1.",
+      "explanation": "Меньший возраст первым, LIMIT 1.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_7",
+      "question": "Выведите name, price двух самых дорогих товаров категории Аудио.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name, price FROM products ORDER BY price DESC LIMIT 2",
+        "SELECT name, price FROM products WHERE category = 'Аудио' ORDER BY price DESC LIMIT 1",
+        "SELECT name, price FROM products WHERE category = 'Аудио' ORDER BY price DESC LIMIT 2",
+        "SELECT name, price FROM products WHERE category = 'Аудио' ORDER BY price ASC LIMIT 2"
+      ],
+      "correctSql": "SELECT name, price FROM products WHERE category = 'Аудио' ORDER BY price DESC LIMIT 2",
+      "hint": "Фильтрация идёт до сортировки.",
+      "explanation": "Фильтрация идёт до сортировки.",
+      "checkSql": "",
+      "orderMatters": true
+    },
+    {
+      "id": "3_8",
+      "question": "Выведите name товаров с 4-го по 6-й по возрастанию price.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM products ORDER BY price LIMIT 3 OFFSET 4",
+        "SELECT name FROM products ORDER BY price DESC LIMIT 3 OFFSET 3",
+        "SELECT name FROM products ORDER BY price LIMIT 6",
+        "SELECT name FROM products ORDER BY price LIMIT 3 OFFSET 3"
+      ],
+      "correctSql": "SELECT name FROM products ORDER BY price LIMIT 3 OFFSET 3",
+      "hint": "Пропустите три строки и возьмите три.",
+      "explanation": "Пропустите три строки и возьмите три.",
+      "checkSql": "",
+      "orderMatters": true
+    }
+  ]
+}

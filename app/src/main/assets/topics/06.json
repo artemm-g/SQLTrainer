@@ -1,0 +1,181 @@
+{
+  "id": 6,
+  "title": "JOIN",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "JOIN соединяет строки разных таблиц по связанным столбцам. INNER JOIN оставляет только совпадения. LEFT JOIN сохраняет все строки левой таблицы, а недостающие правые поля становятся NULL. Псевдонимы таблиц сокращают запись и устраняют неоднозначность имён."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT a.поле, b.поле FROM таблица1 a JOIN таблица2 b ON a.id = b.внешний_ключ;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Связываем сотрудника с отделом по идентификатору.",
+      "code": "SELECT e.name, d.city FROM employees e JOIN departments d ON e.department_id = d.id;"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Клиенты и их заказы.",
+      "code": "SELECT c.name, o.amount FROM customers c JOIN orders o ON c.id = o.customer_id;"
+    },
+    {
+      "title": "Пример 3",
+      "text": "Даже отдел без сотрудников остаётся в результате.",
+      "code": "SELECT d.name AS dept, e.name AS employee FROM departments d LEFT JOIN employees e ON d.id = e.department_id;"
+    },
+    {
+      "title": "Пример 4",
+      "text": "Три таблицы через две связи.",
+      "code": "SELECT c.name AS customer, p.name AS product FROM orders o JOIN customers c ON o.customer_id = c.id JOIN products p ON o.product_id = p.id;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "Не забывайте ON, иначе получите декартово произведение. Уточняйте таблицу для одинаковых имён. Условия на правую таблицу в WHERE могут убрать NULL-строки LEFT JOIN."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "INNER — только совпадения; LEFT — все слева. ON определяет связь. Используйте id и внешние ключи."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "6_1",
+      "question": "Выведите имя сотрудника name и город его отдела city.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT e.name, d.city FROM employees e JOIN departments d ON e.id = d.id",
+        "SELECT e.name, d.city FROM employees e JOIN departments d ON e.department_id = d.id",
+        "SELECT e.name, d.city FROM employees e CROSS JOIN departments d",
+        "SELECT e.name, d.city FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.city = 'Казань'"
+      ],
+      "correctSql": "SELECT e.name, d.city FROM employees e JOIN departments d ON e.department_id = d.id",
+      "hint": "Свяжите department_id с d.id.",
+      "explanation": "Свяжите department_id с d.id.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_2",
+      "question": "Выведите имя клиента name и amount каждого его заказа.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT c.name, o.amount FROM customers c JOIN orders o ON c.id = o.customer_id",
+        "SELECT c.name, o.amount FROM customers c CROSS JOIN orders o",
+        "SELECT c.name, o.amount FROM customers c JOIN orders o ON c.id = o.id",
+        "SELECT c.name, o.quantity AS amount FROM customers c JOIN orders o ON c.id = o.customer_id"
+      ],
+      "correctSql": "SELECT c.name, o.amount FROM customers c JOIN orders o ON c.id = o.customer_id",
+      "hint": "Ключ клиента c.id связан с customer_id.",
+      "explanation": "Ключ клиента c.id связан с customer_id.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_3",
+      "question": "Выведите все отделы dept и имена сотрудников employee, включая пустые отделы.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT d.name AS dept, e.name AS employee FROM departments d CROSS JOIN employees e",
+        "SELECT d.name AS dept, e.name AS employee FROM departments d LEFT JOIN employees e ON d.id = e.department_id",
+        "SELECT d.name AS dept, e.name AS employee FROM departments d JOIN employees e ON d.id = e.department_id",
+        "SELECT d.name AS dept, e.name AS employee FROM departments d LEFT JOIN employees e ON d.id = e.id"
+      ],
+      "correctSql": "SELECT d.name AS dept, e.name AS employee FROM departments d LEFT JOIN employees e ON d.id = e.department_id",
+      "hint": "LEFT JOIN от departments сохраняет отдел без сотрудников.",
+      "explanation": "LEFT JOIN от departments сохраняет отдел без сотрудников.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_4",
+      "question": "Выведите имя товара name и quantity каждого заказа.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT p.name, o.amount AS quantity FROM orders o JOIN products p ON o.product_id = p.id",
+        "SELECT p.name, o.quantity FROM orders o JOIN products p ON o.product_id = p.id",
+        "SELECT p.name, o.quantity FROM orders o CROSS JOIN products p",
+        "SELECT p.name, o.quantity FROM orders o JOIN products p ON o.id = p.id"
+      ],
+      "correctSql": "SELECT p.name, o.quantity FROM orders o JOIN products p ON o.product_id = p.id",
+      "hint": "Связь orders.product_id → products.id.",
+      "explanation": "Связь orders.product_id → products.id.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_5",
+      "question": "Выведите name клиентов без заказов.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT c.name FROM customers c WHERE c.email IS NULL",
+        "SELECT c.name FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.id IS NULL",
+        "SELECT c.name FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.id IS NOT NULL",
+        "SELECT c.name FROM customers c JOIN orders o ON c.id = o.customer_id WHERE o.id IS NULL"
+      ],
+      "correctSql": "SELECT c.name FROM customers c LEFT JOIN orders o ON c.id = o.customer_id WHERE o.id IS NULL",
+      "hint": "LEFT JOIN и проверка o.id IS NULL.",
+      "explanation": "LEFT JOIN и проверка o.id IS NULL.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_6",
+      "question": "Выведите имя отдела dept и количество сотрудников total, включая пустые отделы.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT d.name AS dept, COUNT(*) AS total FROM departments d LEFT JOIN employees e ON d.id = e.department_id GROUP BY d.id",
+        "SELECT d.name AS dept, COUNT(e.id) AS total FROM departments d LEFT JOIN employees e ON d.id = e.department_id GROUP BY d.id",
+        "SELECT d.name AS dept, COUNT(e.id) AS total FROM departments d JOIN employees e ON d.id = e.department_id GROUP BY d.id",
+        "SELECT d.name AS dept, COUNT(e.id) AS total FROM departments d LEFT JOIN employees e ON d.id = e.id GROUP BY d.id"
+      ],
+      "correctSql": "SELECT d.name AS dept, COUNT(e.id) AS total FROM departments d LEFT JOIN employees e ON d.id = e.department_id GROUP BY d.id",
+      "hint": "COUNT(e.id) не считает NULL.",
+      "explanation": "COUNT(e.id) не считает NULL.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_7",
+      "question": "Выведите customer и product для каждого заказа.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT c.name AS customer, p.name AS product FROM orders o JOIN customers c ON o.customer_id = c.id JOIN products p ON o.customer_id = p.id",
+        "SELECT c.name AS customer, p.name AS product FROM orders o JOIN customers c ON o.id = c.id JOIN products p ON o.product_id = p.id",
+        "SELECT c.name AS customer, p.name AS product FROM customers c CROSS JOIN products p",
+        "SELECT c.name AS customer, p.name AS product FROM orders o JOIN customers c ON o.customer_id = c.id JOIN products p ON o.product_id = p.id"
+      ],
+      "correctSql": "SELECT c.name AS customer, p.name AS product FROM orders o JOIN customers c ON o.customer_id = c.id JOIN products p ON o.product_id = p.id",
+      "hint": "Два JOIN: к customers и products.",
+      "explanation": "Два JOIN: к customers и products.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "6_8",
+      "question": "Выведите name и salary сотрудников отделов в Москве.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.city = 'Москва'",
+        "SELECT e.name, e.salary FROM employees e WHERE e.department = 'IT'",
+        "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.id = d.id WHERE d.city = 'Москва'",
+        "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.city = 'Казань'"
+      ],
+      "correctSql": "SELECT e.name, e.salary FROM employees e JOIN departments d ON e.department_id = d.id WHERE d.city = 'Москва'",
+      "hint": "После JOIN отфильтруйте d.city.",
+      "explanation": "После JOIN отфильтруйте d.city.",
+      "checkSql": "",
+      "orderMatters": false
+    }
+  ]
+}

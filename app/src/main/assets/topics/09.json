@@ -1,0 +1,181 @@
+{
+  "id": 9,
+  "title": "CREATE TABLE",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "CREATE TABLE создаёт новую таблицу и её схему. Для каждого столбца указывают имя, тип и при необходимости ограничения. INTEGER подходит для целых чисел, TEXT для строк, REAL для дробных чисел. SQLite использует динамическую типизацию, но объявленные типы задают affinity."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "CREATE TABLE имя (id INTEGER PRIMARY KEY, name TEXT NOT NULL);"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Первичный ключ однозначно определяет строку.",
+      "code": "CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT);"
+    },
+    {
+      "title": "Пример 2",
+      "text": "NOT NULL запрещает отсутствующее значение.",
+      "code": "CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL);"
+    },
+    {
+      "title": "Пример 3",
+      "text": "DEFAULT задаёт значение при отсутствии поля в INSERT.",
+      "code": "CREATE TABLE counters (id INTEGER PRIMARY KEY, value INTEGER DEFAULT 0);"
+    },
+    {
+      "title": "Пример 4",
+      "text": "FOREIGN KEY связывает таблицы.",
+      "code": "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products(id), score INTEGER);"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "Разделяйте определения запятыми. Не повторяйте имя столбца. Не создавайте таблицу под именем существующей. PRIMARY KEY и NOT NULL — разные ограничения."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "CREATE TABLE → имя → список полей в скобках. Проверяются типы, порядок, ключи, NOT NULL, DEFAULT и внешние связи."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "9_1",
+      "question": "Создайте notes: id INTEGER PRIMARY KEY, title TEXT.",
+      "type": "CHOICE",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE notes (id TEXT PRIMARY KEY, title TEXT)",
+        "CREATE TABLE notes (id INTEGER, title TEXT)",
+        "CREATE TABLE notes (id INTEGER PRIMARY KEY, title INTEGER)",
+        "CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT)"
+      ],
+      "correctSql": "CREATE TABLE notes (id INTEGER PRIMARY KEY, title TEXT)",
+      "hint": "Перечислите два столбца через запятую.",
+      "explanation": "Перечислите два столбца через запятую.",
+      "checkSql": "PRAGMA table_info(notes)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_2",
+      "question": "Создайте books: id INTEGER PRIMARY KEY, title TEXT NOT NULL.",
+      "type": "CHOICE",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT)",
+        "CREATE TABLE books (id INTEGER PRIMARY KEY, title INTEGER NOT NULL)",
+        "CREATE TABLE books (id INTEGER, title TEXT NOT NULL)",
+        "CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)"
+      ],
+      "correctSql": "CREATE TABLE books (id INTEGER PRIMARY KEY, title TEXT NOT NULL)",
+      "hint": "Добавьте NOT NULL к title.",
+      "explanation": "Добавьте NOT NULL к title.",
+      "checkSql": "PRAGMA table_info(books)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_3",
+      "question": "Создайте measurements: id INTEGER PRIMARY KEY, value REAL.",
+      "type": "CHOICE",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE measurements (id INTEGER PRIMARY KEY, value INTEGER)",
+        "CREATE TABLE measurements (id INTEGER PRIMARY KEY, value REAL)",
+        "CREATE TABLE measurements (id INTEGER, value REAL)",
+        "CREATE TABLE measurements (id INTEGER PRIMARY KEY, value TEXT)"
+      ],
+      "correctSql": "CREATE TABLE measurements (id INTEGER PRIMARY KEY, value REAL)",
+      "hint": "REAL — дробные значения.",
+      "explanation": "REAL — дробные значения.",
+      "checkSql": "PRAGMA table_info(measurements)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_4",
+      "question": "Создайте counters: id INTEGER PRIMARY KEY, value INTEGER DEFAULT 0.",
+      "type": "CHOICE",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE counters (id INTEGER, value INTEGER DEFAULT 0)",
+        "CREATE TABLE counters (id INTEGER PRIMARY KEY, value INTEGER)",
+        "CREATE TABLE counters (id INTEGER PRIMARY KEY, value INTEGER DEFAULT 1)",
+        "CREATE TABLE counters (id INTEGER PRIMARY KEY, value INTEGER DEFAULT 0)"
+      ],
+      "correctSql": "CREATE TABLE counters (id INTEGER PRIMARY KEY, value INTEGER DEFAULT 0)",
+      "hint": "DEFAULT 0 задаёт начальное значение.",
+      "explanation": "DEFAULT 0 задаёт начальное значение.",
+      "checkSql": "PRAGMA table_info(counters)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_5",
+      "question": "Создайте tags: id INTEGER PRIMARY KEY, name TEXT NOT NULL.",
+      "type": "INPUT",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE tags (id INTEGER, name TEXT NOT NULL)",
+        "CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT NOT NULL)",
+        "CREATE TABLE tags (id INTEGER PRIMARY KEY, name REAL NOT NULL)",
+        "CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT)"
+      ],
+      "correctSql": "CREATE TABLE tags (id INTEGER PRIMARY KEY, name TEXT NOT NULL)",
+      "hint": "Имя name должно быть обязательным.",
+      "explanation": "Имя name должно быть обязательным.",
+      "checkSql": "PRAGMA table_info(tags)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_6",
+      "question": "Создайте expenses: id INTEGER PRIMARY KEY, amount REAL NOT NULL, note TEXT.",
+      "type": "INPUT",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE expenses (id INTEGER PRIMARY KEY, amount INTEGER NOT NULL, note TEXT)",
+        "CREATE TABLE expenses (id INTEGER PRIMARY KEY, amount REAL, note TEXT)",
+        "CREATE TABLE expenses (id INTEGER PRIMARY KEY, amount REAL NOT NULL, note TEXT NOT NULL)",
+        "CREATE TABLE expenses (id INTEGER PRIMARY KEY, amount REAL NOT NULL, note TEXT)"
+      ],
+      "correctSql": "CREATE TABLE expenses (id INTEGER PRIMARY KEY, amount REAL NOT NULL, note TEXT)",
+      "hint": "Три поля; NOT NULL только у amount.",
+      "explanation": "Три поля; NOT NULL только у amount.",
+      "checkSql": "PRAGMA table_info(expenses)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_7",
+      "question": "Создайте reviews: id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products(id), score INTEGER.",
+      "type": "INPUT",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products(id), score INTEGER)",
+        "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES customers(id), score INTEGER)",
+        "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products(id), score TEXT)",
+        "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER, score INTEGER)"
+      ],
+      "correctSql": "CREATE TABLE reviews (id INTEGER PRIMARY KEY, product_id INTEGER REFERENCES products(id), score INTEGER)",
+      "hint": "REFERENCES products(id) задаёт внешний ключ.",
+      "explanation": "REFERENCES products(id) задаёт внешний ключ.",
+      "checkSql": "PRAGMA table_info(reviews)",
+      "orderMatters": false
+    },
+    {
+      "id": "9_8",
+      "question": "Создайте accounts: id INTEGER PRIMARY KEY, login TEXT NOT NULL UNIQUE, balance REAL DEFAULT 0.",
+      "type": "INPUT",
+      "queryType": "CREATE",
+      "options": [
+        "CREATE TABLE accounts (id INTEGER PRIMARY KEY, login TEXT NOT NULL UNIQUE, balance REAL DEFAULT 1)",
+        "CREATE TABLE accounts (id INTEGER PRIMARY KEY, login TEXT NOT NULL, balance REAL DEFAULT 0)",
+        "CREATE TABLE accounts (id INTEGER PRIMARY KEY, login TEXT UNIQUE, balance REAL DEFAULT 0)",
+        "CREATE TABLE accounts (id INTEGER PRIMARY KEY, login TEXT NOT NULL UNIQUE, balance REAL DEFAULT 0)"
+      ],
+      "correctSql": "CREATE TABLE accounts (id INTEGER PRIMARY KEY, login TEXT NOT NULL UNIQUE, balance REAL DEFAULT 0)",
+      "hint": "UNIQUE у login, DEFAULT 0 у balance.",
+      "explanation": "UNIQUE у login, DEFAULT 0 у balance.",
+      "checkSql": "PRAGMA table_info(accounts)",
+      "orderMatters": false
+    }
+  ]
+}

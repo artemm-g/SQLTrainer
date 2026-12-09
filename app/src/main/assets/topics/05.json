@@ -1,0 +1,181 @@
+{
+  "id": 5,
+  "title": "GROUP BY и HAVING",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "GROUP BY объединяет строки с одинаковыми ключами. Агрегаты вычисляются отдельно для каждой группы. WHERE фильтрует исходные строки, HAVING — уже сформированные группы. В SELECT лучше оставлять только ключи группировки и агрегаты."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT ключ, COUNT(*) AS total FROM таблица GROUP BY ключ HAVING COUNT(*) > 1;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Считаем сотрудников по отделам.",
+      "code": "SELECT department, COUNT(*) AS total FROM employees GROUP BY department;"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Средняя зарплата по отделам.",
+      "code": "SELECT department, AVG(salary) AS average FROM employees GROUP BY department;"
+    },
+    {
+      "title": "Пример 3",
+      "text": "Оставляем группы с минимум тремя сотрудниками.",
+      "code": "SELECT department, COUNT(*) AS total FROM employees GROUP BY department HAVING COUNT(*) >= 3;"
+    },
+    {
+      "title": "Пример 4",
+      "text": "Фильтруем заказы до группировки, затем группы.",
+      "code": "SELECT customer_id, SUM(amount) AS total FROM orders WHERE status = 'completed' GROUP BY customer_id HAVING SUM(amount) > 5000;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "Не используйте WHERE COUNT(*). Не забывайте ключ GROUP BY. SQLite допускает некоторые негруппированные поля, но они могут давать произвольное значение."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "WHERE → GROUP BY → HAVING → ORDER BY. HAVING проверяет агрегат группы."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "5_1",
+      "question": "Выведите department и число сотрудников total в каждом отделе.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT department, COUNT(*) AS total FROM employees GROUP BY department",
+        "SELECT department, COUNT(*) AS total FROM employees",
+        "SELECT department, COUNT(*) AS total FROM employees GROUP BY age",
+        "SELECT department, SUM(salary) AS total FROM employees GROUP BY department"
+      ],
+      "correctSql": "SELECT department, COUNT(*) AS total FROM employees GROUP BY department",
+      "hint": "Группируйте по department.",
+      "explanation": "Группируйте по department.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_2",
+      "question": "Выведите category и среднюю цену average товаров по категории.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT category, AVG(stock) AS average FROM products GROUP BY category",
+        "SELECT category, AVG(price) AS average FROM products GROUP BY category",
+        "SELECT category, SUM(price) AS average FROM products GROUP BY category",
+        "SELECT category, AVG(price) AS average FROM products"
+      ],
+      "correctSql": "SELECT category, AVG(price) AS average FROM products GROUP BY category",
+      "hint": "AVG(price) для каждой категории.",
+      "explanation": "AVG(price) для каждой категории.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_3",
+      "question": "Выведите department, total для отделов с минимум 3 сотрудниками.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT department, COUNT(*) AS total FROM employees GROUP BY department HAVING COUNT(*) < 3",
+        "SELECT department, COUNT(*) AS total FROM employees GROUP BY department HAVING COUNT(*) >= 3",
+        "SELECT department, COUNT(*) AS total FROM employees GROUP BY department HAVING COUNT(*) > 3",
+        "SELECT department, COUNT(*) AS total FROM employees WHERE COUNT(*) >= 3 GROUP BY department"
+      ],
+      "correctSql": "SELECT department, COUNT(*) AS total FROM employees GROUP BY department HAVING COUNT(*) >= 3",
+      "hint": "HAVING фильтрует группы.",
+      "explanation": "HAVING фильтрует группы.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_4",
+      "question": "Выведите status и сумму заказов total по статусам.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT status, SUM(amount) AS total FROM orders",
+        "SELECT status, SUM(quantity) AS total FROM orders GROUP BY status",
+        "SELECT status, SUM(amount) AS total FROM orders GROUP BY status",
+        "SELECT status, COUNT(*) AS total FROM orders GROUP BY status"
+      ],
+      "correctSql": "SELECT status, SUM(amount) AS total FROM orders GROUP BY status",
+      "hint": "SUM(amount) с GROUP BY status.",
+      "explanation": "SUM(amount) с GROUP BY status.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_5",
+      "question": "Выведите city и число клиентов total в каждом городе.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT city, COUNT(*) AS total FROM departments GROUP BY city",
+        "SELECT city, COUNT(*) AS total FROM customers GROUP BY city",
+        "SELECT city, SUM(id) AS total FROM customers GROUP BY city",
+        "SELECT city, COUNT(*) AS total FROM customers"
+      ],
+      "correctSql": "SELECT city, COUNT(*) AS total FROM customers GROUP BY city",
+      "hint": "GROUP BY city.",
+      "explanation": "GROUP BY city.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_6",
+      "question": "Выведите department, average для отделов со средней зарплатой выше 70000.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT department, AVG(salary) AS average FROM employees WHERE salary > 80000 GROUP BY department",
+        "SELECT department, AVG(salary) AS average FROM employees GROUP BY department HAVING AVG(salary) < 70000",
+        "SELECT department, SUM(salary) AS average FROM employees GROUP BY department HAVING SUM(salary) > 70000",
+        "SELECT department, AVG(salary) AS average FROM employees GROUP BY department HAVING AVG(salary) > 70000"
+      ],
+      "correctSql": "SELECT department, AVG(salary) AS average FROM employees GROUP BY department HAVING AVG(salary) > 70000",
+      "hint": "HAVING AVG(salary) > 70000.",
+      "explanation": "HAVING AVG(salary) > 70000.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_7",
+      "question": "Выведите customer_id и сумму total только завершённых заказов по клиентам.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT customer_id, SUM(amount) AS total FROM orders WHERE status = 'pending' GROUP BY customer_id",
+        "SELECT customer_id, SUM(amount) AS total FROM orders WHERE status = 'completed' GROUP BY customer_id",
+        "SELECT customer_id, SUM(amount) AS total FROM orders GROUP BY customer_id",
+        "SELECT customer_id, COUNT(*) AS total FROM orders WHERE status = 'completed' GROUP BY customer_id"
+      ],
+      "correctSql": "SELECT customer_id, SUM(amount) AS total FROM orders WHERE status = 'completed' GROUP BY customer_id",
+      "hint": "WHERE перед GROUP BY.",
+      "explanation": "WHERE перед GROUP BY.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "5_8",
+      "question": "Выведите category и число товаров total для категорий с более чем 2 товарами.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT category, COUNT(*) AS total FROM products GROUP BY category",
+        "SELECT category, COUNT(*) AS total FROM products GROUP BY category HAVING COUNT(*) > 2",
+        "SELECT category, SUM(stock) AS total FROM products GROUP BY category HAVING SUM(stock) > 2",
+        "SELECT category, COUNT(*) AS total FROM products GROUP BY category HAVING COUNT(*) >= 2"
+      ],
+      "correctSql": "SELECT category, COUNT(*) AS total FROM products GROUP BY category HAVING COUNT(*) > 2",
+      "hint": "Используйте HAVING COUNT(*) > 2.",
+      "explanation": "Используйте HAVING COUNT(*) > 2.",
+      "checkSql": "",
+      "orderMatters": false
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "id": 1,
+  "title": "SELECT",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "SELECT читает данные, не меняя таблицу. Можно выбирать все столбцы, отдельные поля или вычисляемые выражения. Каждая строка результата соответствует записи источника, если не используется DISTINCT или агрегирование."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT столбец1, столбец2 FROM таблица;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Звёздочка означает все столбцы сотрудников.",
+      "code": "SELECT * FROM employees;"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Указываем нужные поля через запятую.",
+      "code": "SELECT name, salary FROM employees;"
+    },
+    {
+      "title": "Пример 3",
+      "text": "DISTINCT удаляет повторы всей выбранной комбинации.",
+      "code": "SELECT DISTINCT department FROM employees;"
+    },
+    {
+      "title": "Пример 4",
+      "text": "AS задаёт понятное имя вычисляемому столбцу.",
+      "code": "SELECT name, salary * 12 AS annual FROM employees;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "Не забывайте запятую между полями и FROM перед таблицей. DISTINCT относится ко всем выбранным полям. Кавычки вокруг имени поля могут превратить его в строковый литерал."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "SELECT → что показать; FROM → откуда. * = все поля. AS = псевдоним. DISTINCT = уникальные строки."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "1_1",
+      "question": "Выведите все столбцы таблицы employees.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT * employees",
+        "SELECT * FROM employees",
+        "SELECT employees",
+        "SELECT name FROM employees"
+      ],
+      "correctSql": "SELECT * FROM employees",
+      "hint": "Звёздочка выбирает все поля.",
+      "explanation": "Звёздочка выбирает все поля.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_2",
+      "question": "Выведите только имена сотрудников (name).",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees",
+        "SELECT salary FROM employees",
+        "SELECT name FROM departments",
+        "SELECT * FROM employees"
+      ],
+      "correctSql": "SELECT name FROM employees",
+      "hint": "Укажите один столбец name.",
+      "explanation": "Укажите один столбец name.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_3",
+      "question": "Выведите name и salary сотрудников в указанном порядке.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name AND salary FROM employees",
+        "SELECT name, salary FROM employees",
+        "SELECT salary, name FROM employees",
+        "SELECT name salary FROM employees"
+      ],
+      "correctSql": "SELECT name, salary FROM employees",
+      "hint": "Разделите два поля запятой.",
+      "explanation": "Разделите два поля запятой.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_4",
+      "question": "Выведите уникальные названия отделов (department) из employees.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT DISTINCT name FROM employees",
+        "SELECT DISTINCT department FROM employees",
+        "SELECT UNIQUE department FROM employees",
+        "SELECT department FROM employees"
+      ],
+      "correctSql": "SELECT DISTINCT department FROM employees",
+      "hint": "DISTINCT убирает повторяющиеся отделы.",
+      "explanation": "DISTINCT убирает повторяющиеся отделы.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_5",
+      "question": "Выведите все столбцы таблицы products.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM products",
+        "SELECT * FROM orders",
+        "SELECT * FROM products",
+        "SELECT * products"
+      ],
+      "correctSql": "SELECT * FROM products",
+      "hint": "Используйте SELECT * и FROM products.",
+      "explanation": "Используйте SELECT * и FROM products.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_6",
+      "question": "Выведите name и city клиентов из customers.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name city FROM customers",
+        "SELECT city, name FROM customers",
+        "SELECT name, city FROM customers",
+        "SELECT name FROM customers"
+      ],
+      "correctSql": "SELECT name, city FROM customers",
+      "hint": "Укажите name, city после SELECT.",
+      "explanation": "Укажите name, city после SELECT.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_7",
+      "question": "Выведите имя товара и его цену под псевдонимом cost.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name, price FROM products",
+        "SELECT name AS cost, price FROM products",
+        "SELECT name, stock AS cost FROM products",
+        "SELECT name, price AS cost FROM products"
+      ],
+      "correctSql": "SELECT name, price AS cost FROM products",
+      "hint": "Псевдоним задаётся через AS cost.",
+      "explanation": "Псевдоним задаётся через AS cost.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "1_8",
+      "question": "Выведите name и годовую зарплату salary * 12 под именем annual.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name, salary * 12 FROM employees",
+        "SELECT name, salary * 12 AS annual FROM employees",
+        "SELECT name, salary + 12 AS annual FROM employees",
+        "SELECT name, salary / 12 AS annual FROM employees"
+      ],
+      "correctSql": "SELECT name, salary * 12 AS annual FROM employees",
+      "hint": "Умножьте salary на 12 и задайте AS annual.",
+      "explanation": "Умножьте salary на 12 и задайте AS annual.",
+      "checkSql": "",
+      "orderMatters": false
+    }
+  ]
+}

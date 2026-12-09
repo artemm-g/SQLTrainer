@@ -1,0 +1,181 @@
+{
+  "id": 4,
+  "title": "Агрегатные функции",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "Агрегаты вычисляют одно значение по множеству строк. COUNT(*) считает строки, COUNT(поле) — непустые значения. SUM складывает, AVG вычисляет среднее, MIN и MAX находят крайние значения. Без GROUP BY результат содержит одну строку."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT COUNT(*) AS total FROM таблица WHERE условие;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Количество сотрудников.",
+      "code": "SELECT COUNT(*) AS total FROM employees;"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Суммарная зарплата.",
+      "code": "SELECT SUM(salary) AS total FROM employees;"
+    },
+    {
+      "title": "Пример 3",
+      "text": "Средняя цена товаров.",
+      "code": "SELECT AVG(price) AS average FROM products;"
+    },
+    {
+      "title": "Пример 4",
+      "text": "Минимум и максимум в одном запросе.",
+      "code": "SELECT MIN(salary) AS low, MAX(salary) AS high FROM employees;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "COUNT(email) не считает NULL. AVG и SUM пропускают NULL. Не помещайте агрегаты в WHERE; для групп используйте HAVING. Псевдонимы помогают сравнивать результаты."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "COUNT — количество; SUM — сумма; AVG — среднее; MIN/MAX — границы. WHERE фильтрует строки до вычисления."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "4_1",
+      "question": "Посчитайте всех сотрудников, столбец total.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT SUM(id) AS total FROM employees",
+        "SELECT COUNT(*) FROM employees",
+        "SELECT COUNT(*) AS total FROM departments",
+        "SELECT COUNT(*) AS total FROM employees"
+      ],
+      "correctSql": "SELECT COUNT(*) AS total FROM employees",
+      "hint": "COUNT(*) считает записи.",
+      "explanation": "COUNT(*) считает записи.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_2",
+      "question": "Найдите сумму зарплат, столбец total.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT AVG(salary) AS total FROM employees",
+        "SELECT SUM(salary) AS total FROM employees",
+        "SELECT COUNT(salary) AS total FROM employees",
+        "SELECT MAX(salary) AS total FROM employees"
+      ],
+      "correctSql": "SELECT SUM(salary) AS total FROM employees",
+      "hint": "SUM складывает зарплаты.",
+      "explanation": "SUM складывает зарплаты.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_3",
+      "question": "Найдите среднюю цену товара, столбец average.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT SUM(price) AS average FROM products",
+        "SELECT AVG(price) AS average FROM products",
+        "SELECT MIN(price) AS average FROM products",
+        "SELECT AVG(stock) AS average FROM products"
+      ],
+      "correctSql": "SELECT AVG(price) AS average FROM products",
+      "hint": "AVG возвращает среднее.",
+      "explanation": "AVG возвращает среднее.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_4",
+      "question": "Посчитайте клиентов с указанным email, столбец total.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT COUNT(name) AS total FROM customers",
+        "SELECT COUNT(email) FROM customers",
+        "SELECT COUNT(email) AS total FROM customers",
+        "SELECT COUNT(*) AS total FROM customers"
+      ],
+      "correctSql": "SELECT COUNT(email) AS total FROM customers",
+      "hint": "COUNT(email) пропускает NULL.",
+      "explanation": "COUNT(email) пропускает NULL.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_5",
+      "question": "Найдите минимальную зарплату, столбец low.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT MIN(salary) AS low FROM employees",
+        "SELECT MAX(salary) AS low FROM employees",
+        "SELECT AVG(salary) AS low FROM employees",
+        "SELECT MIN(age) AS low FROM employees"
+      ],
+      "correctSql": "SELECT MIN(salary) AS low FROM employees",
+      "hint": "MIN ищет минимум.",
+      "explanation": "MIN ищет минимум.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_6",
+      "question": "Найдите максимальную цену товара, столбец high.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT MAX(stock) AS high FROM products",
+        "SELECT MAX(price) AS high FROM products",
+        "SELECT MIN(price) AS high FROM products",
+        "SELECT MAX(price) FROM products"
+      ],
+      "correctSql": "SELECT MAX(price) AS high FROM products",
+      "hint": "Используйте MAX(price).",
+      "explanation": "Используйте MAX(price).",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_7",
+      "question": "Посчитайте суммарное amount завершённых заказов, столбец revenue.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT SUM(amount) AS revenue FROM orders",
+        "SELECT SUM(amount) AS revenue FROM orders WHERE status = 'completed'",
+        "SELECT SUM(quantity) AS revenue FROM orders WHERE status = 'completed'",
+        "SELECT COUNT(*) AS revenue FROM orders WHERE status = 'completed'"
+      ],
+      "correctSql": "SELECT SUM(amount) AS revenue FROM orders WHERE status = 'completed'",
+      "hint": "Сначала WHERE, затем SUM по оставшимся строкам.",
+      "explanation": "Сначала WHERE, затем SUM по оставшимся строкам.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "4_8",
+      "question": "Выведите минимальную и максимальную зарплаты IT как low и high.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT MIN(salary) AS low, MAX(salary) AS high FROM employees WHERE department = 'IT'",
+        "SELECT MAX(salary) AS low, MIN(salary) AS high FROM employees WHERE department = 'IT'",
+        "SELECT MIN(age) AS low, MAX(age) AS high FROM employees WHERE department = 'IT'",
+        "SELECT MIN(salary) AS low, MAX(salary) AS high FROM employees"
+      ],
+      "correctSql": "SELECT MIN(salary) AS low, MAX(salary) AS high FROM employees WHERE department = 'IT'",
+      "hint": "Два агрегата и фильтр WHERE.",
+      "explanation": "Два агрегата и фильтр WHERE.",
+      "checkSql": "",
+      "orderMatters": false
+    }
+  ]
+}

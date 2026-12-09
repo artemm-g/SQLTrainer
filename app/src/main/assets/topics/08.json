@@ -1,0 +1,181 @@
+{
+  "id": 8,
+  "title": "INSERT/UPDATE/DELETE",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "Эти три оператора изменяют данные. INSERT добавляет записи, UPDATE обновляет выбранные поля, DELETE удаляет записи. В тренажёре каждая попытка выполняется на новой копии базы: ошибочное изменение не портит следующие задания."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "INSERT INTO таблица (поле) VALUES (значение);\nUPDATE таблица SET поле = значение WHERE условие;\nDELETE FROM таблица WHERE условие;"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Добавляем товар, перечислив все обязательные поля.",
+      "code": "INSERT INTO products (id,name,category,price,stock) VALUES (9,'Коврик','Аксессуары',700,20);"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Меняем остаток одного товара.",
+      "code": "UPDATE products SET stock = 12 WHERE id = 1;"
+    },
+    {
+      "title": "Пример 3",
+      "text": "Повышаем зарплату только IT.",
+      "code": "UPDATE employees SET salary = salary + 5000 WHERE department = 'IT';"
+    },
+    {
+      "title": "Пример 4",
+      "text": "Удаляем клиентов без заказов, соблюдая внешние ключи.",
+      "code": "DELETE FROM customers WHERE id = 6;"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "UPDATE/DELETE без WHERE затрагивают все строки. INSERT требует значения для обязательных полей. Не нарушайте уникальность ключей и внешние ключи."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "INSERT = добавить, UPDATE = изменить, DELETE = удалить. Перед изменением мысленно проверьте WHERE."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "8_1",
+      "question": "Добавьте товар id=9, name=Коврик, category=Аксессуары, price=700, stock=20.",
+      "type": "CHOICE",
+      "queryType": "INSERT",
+      "options": [
+        "INSERT INTO products VALUES (1,'Коврик','Аксессуары',700,20)",
+        "INSERT INTO products VALUES (9,'Коврик','Аксессуары',20,700)",
+        "INSERT INTO products VALUES (9,'Коврик',700,20)",
+        "INSERT INTO products VALUES (9,'Коврик','Аксессуары',700,20)"
+      ],
+      "correctSql": "INSERT INTO products VALUES (9,'Коврик','Аксессуары',700,20)",
+      "hint": "VALUES должны соответствовать пяти полям.",
+      "explanation": "VALUES должны соответствовать пяти полям.",
+      "checkSql": "SELECT * FROM products",
+      "orderMatters": false
+    },
+    {
+      "id": "8_2",
+      "question": "Установите stock=12 у товара id=1.",
+      "type": "CHOICE",
+      "queryType": "UPDATE",
+      "options": [
+        "UPDATE products SET stock = 12 WHERE id = 1",
+        "UPDATE products SET stock = 12",
+        "UPDATE products SET price = 12 WHERE id = 1",
+        "UPDATE products SET stock = 12 WHERE id = 2"
+      ],
+      "correctSql": "UPDATE products SET stock = 12 WHERE id = 1",
+      "hint": "SET меняет поле, WHERE выбирает товар.",
+      "explanation": "SET меняет поле, WHERE выбирает товар.",
+      "checkSql": "SELECT * FROM products",
+      "orderMatters": false
+    },
+    {
+      "id": "8_3",
+      "question": "Удалите клиента id=6.",
+      "type": "CHOICE",
+      "queryType": "DELETE",
+      "options": [
+        "DELETE FROM customers",
+        "DELETE customers WHERE id = 6",
+        "DELETE FROM customers WHERE id = 1",
+        "DELETE FROM customers WHERE id = 6"
+      ],
+      "correctSql": "DELETE FROM customers WHERE id = 6",
+      "hint": "DELETE FROM с WHERE id=6.",
+      "explanation": "DELETE FROM с WHERE id=6.",
+      "checkSql": "SELECT * FROM customers",
+      "orderMatters": false
+    },
+    {
+      "id": "8_4",
+      "question": "Увеличьте зарплату всех сотрудников IT на 5000.",
+      "type": "CHOICE",
+      "queryType": "UPDATE",
+      "options": [
+        "UPDATE employees SET salary = salary + 5000 WHERE department = 'IT'",
+        "UPDATE employees SET salary = salary + 5000",
+        "UPDATE employees SET salary = salary - 5000 WHERE department = 'IT'",
+        "UPDATE employees SET salary = 5000 WHERE department = 'IT'"
+      ],
+      "correctSql": "UPDATE employees SET salary = salary + 5000 WHERE department = 'IT'",
+      "hint": "Прибавьте к текущему salary только в IT.",
+      "explanation": "Прибавьте к текущему salary только в IT.",
+      "checkSql": "SELECT * FROM employees",
+      "orderMatters": false
+    },
+    {
+      "id": "8_5",
+      "question": "Добавьте отдел id=6, name=Support, city=Москва.",
+      "type": "INPUT",
+      "queryType": "INSERT",
+      "options": [
+        "INSERT INTO departments VALUES (6,'Support','Казань')",
+        "INSERT INTO departments VALUES (6,'Support','Москва')",
+        "INSERT INTO departments VALUES (6,'Москва','Support')",
+        "INSERT INTO departments VALUES (1,'Support','Москва')"
+      ],
+      "correctSql": "INSERT INTO departments VALUES (6,'Support','Москва')",
+      "hint": "Порядок полей: id, name, city.",
+      "explanation": "Порядок полей: id, name, city.",
+      "checkSql": "SELECT * FROM departments",
+      "orderMatters": false
+    },
+    {
+      "id": "8_6",
+      "question": "Измените статус заказа id=4 на completed.",
+      "type": "INPUT",
+      "queryType": "UPDATE",
+      "options": [
+        "UPDATE orders SET status = 'completed'",
+        "UPDATE orders SET status = 'cancelled' WHERE id = 4",
+        "UPDATE orders SET status = 'completed' WHERE id = 4",
+        "UPDATE orders SET status = 'completed' WHERE id = 9"
+      ],
+      "correctSql": "UPDATE orders SET status = 'completed' WHERE id = 4",
+      "hint": "Укажите status в SET, id в WHERE.",
+      "explanation": "Укажите status в SET, id в WHERE.",
+      "checkSql": "SELECT * FROM orders",
+      "orderMatters": false
+    },
+    {
+      "id": "8_7",
+      "question": "Удалите все заказы со статусом cancelled.",
+      "type": "INPUT",
+      "queryType": "DELETE",
+      "options": [
+        "DELETE FROM orders WHERE status = 'cancelled'",
+        "DELETE FROM orders WHERE status = 'pending'",
+        "DELETE FROM orders",
+        "DELETE FROM orders WHERE status = 'completed'"
+      ],
+      "correctSql": "DELETE FROM orders WHERE status = 'cancelled'",
+      "hint": "Фильтруйте по status.",
+      "explanation": "Фильтруйте по status.",
+      "checkSql": "SELECT * FROM orders",
+      "orderMatters": false
+    },
+    {
+      "id": "8_8",
+      "question": "Уменьшите остаток товаров категории Аксессуары на 2.",
+      "type": "INPUT",
+      "queryType": "UPDATE",
+      "options": [
+        "UPDATE products SET stock = stock - 2",
+        "UPDATE products SET stock = stock + 2 WHERE category = 'Аксессуары'",
+        "UPDATE products SET stock = stock - 2 WHERE category = 'Аксессуары'",
+        "UPDATE products SET stock = 2 WHERE category = 'Аксессуары'"
+      ],
+      "correctSql": "UPDATE products SET stock = stock - 2 WHERE category = 'Аксессуары'",
+      "hint": "Используйте stock - 2 и WHERE category.",
+      "explanation": "Используйте stock - 2 и WHERE category.",
+      "checkSql": "SELECT * FROM products",
+      "orderMatters": false
+    }
+  ]
+}

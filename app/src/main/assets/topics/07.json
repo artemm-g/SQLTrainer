@@ -1,0 +1,181 @@
+{
+  "id": 7,
+  "title": "Подзапросы",
+  "theory": [
+    {
+      "title": "Что это и зачем",
+      "text": "Подзапрос — SELECT внутри другого оператора. Скалярный подзапрос возвращает одно значение, IN работает со списком, EXISTS проверяет существование строки. Коррелированный подзапрос обращается к текущей строке внешнего запроса."
+    },
+    {
+      "title": "Синтаксис",
+      "text": "Читайте конструкцию слева направо. Имена таблиц и столбцов берутся из учебной базы.",
+      "code": "SELECT поля FROM таблица WHERE поле > (SELECT AVG(поле) FROM таблица);"
+    },
+    {
+      "title": "Пример 1",
+      "text": "Зарплаты выше среднего.",
+      "code": "SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees);"
+    },
+    {
+      "title": "Пример 2",
+      "text": "Сотрудники отделов из Москвы.",
+      "code": "SELECT name FROM employees WHERE department_id IN (SELECT id FROM departments WHERE city = 'Москва');"
+    },
+    {
+      "title": "Пример 3",
+      "text": "Клиенты, для которых существует заказ.",
+      "code": "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);"
+    },
+    {
+      "title": "Пример 4",
+      "text": "Клиенты без заказов.",
+      "code": "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id);"
+    },
+    {
+      "title": "Частые ошибки",
+      "text": "Не сравнивайте список через =, используйте IN. NOT IN при NULL может неожиданно исключить все строки; NOT EXISTS надёжнее. Не забывайте скобки и условие корреляции."
+    },
+    {
+      "title": "Мини-памятка",
+      "text": "Сначала определите, что возвращает внутренний SELECT: одно значение, список или факт существования."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "7_1",
+      "question": "Выведите name сотрудников с зарплатой выше средней по всем сотрудникам.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees WHERE salary > (SELECT MAX(salary) FROM employees)",
+        "SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees)",
+        "SELECT name FROM employees WHERE salary < (SELECT AVG(salary) FROM employees)",
+        "SELECT name FROM employees WHERE salary > AVG(salary)"
+      ],
+      "correctSql": "SELECT name FROM employees WHERE salary > (SELECT AVG(salary) FROM employees)",
+      "hint": "Сравните salary с подзапросом AVG(salary).",
+      "explanation": "Сравните salary с подзапросом AVG(salary).",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_2",
+      "question": "Выведите name самых дорогих товаров (все при равенстве).",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM products WHERE price = MAX(price)",
+        "SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products)",
+        "SELECT name FROM products WHERE price = (SELECT MIN(price) FROM products)",
+        "SELECT name FROM products WHERE price > (SELECT MAX(price) FROM products)"
+      ],
+      "correctSql": "SELECT name FROM products WHERE price = (SELECT MAX(price) FROM products)",
+      "hint": "MAX возвращает максимальную цену.",
+      "explanation": "MAX возвращает максимальную цену.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_3",
+      "question": "Выведите name сотрудников отделов из Москвы через IN.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM employees WHERE department_id IN (SELECT name FROM departments WHERE city = 'Москва')",
+        "SELECT name FROM employees WHERE department_id NOT IN (SELECT id FROM departments WHERE city = 'Москва')",
+        "SELECT name FROM employees WHERE department_id IN (SELECT id FROM departments WHERE city = 'Казань')",
+        "SELECT name FROM employees WHERE department_id IN (SELECT id FROM departments WHERE city = 'Москва')"
+      ],
+      "correctSql": "SELECT name FROM employees WHERE department_id IN (SELECT id FROM departments WHERE city = 'Москва')",
+      "hint": "Внутренний запрос возвращает идентификаторы отделов.",
+      "explanation": "Внутренний запрос возвращает идентификаторы отделов.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_4",
+      "question": "Выведите name клиентов, имеющих хотя бы один заказ.",
+      "type": "CHOICE",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+        "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o)",
+        "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+        "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id AND o.status = 'cancelled')"
+      ],
+      "correctSql": "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+      "hint": "EXISTS проверяет наличие связанной строки.",
+      "explanation": "EXISTS проверяет наличие связанной строки.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_5",
+      "question": "Выведите name клиентов без заказов через NOT EXISTS.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT c.name FROM customers c WHERE EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+        "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+        "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders)",
+        "SELECT c.name FROM customers c WHERE c.email IS NULL"
+      ],
+      "correctSql": "SELECT c.name FROM customers c WHERE NOT EXISTS (SELECT 1 FROM orders o WHERE o.customer_id = c.id)",
+      "hint": "Внутри подзапроса сравните customer_id и c.id.",
+      "explanation": "Внутри подзапроса сравните customer_id и c.id.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_6",
+      "question": "Выведите name товаров, которые встречаются в завершённых заказах.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT name FROM products WHERE id IN (SELECT customer_id FROM orders WHERE status = 'completed')",
+        "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE status = 'pending')",
+        "SELECT name FROM products WHERE id NOT IN (SELECT product_id FROM orders WHERE status = 'completed')",
+        "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE status = 'completed')"
+      ],
+      "correctSql": "SELECT name FROM products WHERE id IN (SELECT product_id FROM orders WHERE status = 'completed')",
+      "hint": "IN по product_id из отфильтрованных orders.",
+      "explanation": "IN по product_id из отфильтрованных orders.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_7",
+      "question": "Выведите name сотрудников с зарплатой выше средней в своём отделе.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT e.name FROM employees e WHERE e.salary < (SELECT AVG(x.salary) FROM employees x WHERE x.department_id = e.department_id)",
+        "SELECT e.name FROM employees e WHERE e.salary > (SELECT AVG(x.salary) FROM employees x)",
+        "SELECT e.name FROM employees e WHERE e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.department_id = e.department_id)",
+        "SELECT e.name FROM employees e WHERE e.salary > (SELECT MAX(x.salary) FROM employees x WHERE x.department_id = e.department_id)"
+      ],
+      "correctSql": "SELECT e.name FROM employees e WHERE e.salary > (SELECT AVG(x.salary) FROM employees x WHERE x.department_id = e.department_id)",
+      "hint": "Коррелированный подзапрос сравнивает department_id.",
+      "explanation": "Коррелированный подзапрос сравнивает department_id.",
+      "checkSql": "",
+      "orderMatters": false
+    },
+    {
+      "id": "7_8",
+      "question": "Выведите name товаров дороже средней цены своей категории.",
+      "type": "INPUT",
+      "queryType": "SELECT",
+      "options": [
+        "SELECT p.name FROM products p WHERE p.price > (SELECT AVG(x.price) FROM products x WHERE x.category = p.category)",
+        "SELECT p.name FROM products p WHERE p.price < (SELECT AVG(x.price) FROM products x WHERE x.category = p.category)",
+        "SELECT p.name FROM products p WHERE p.price > (SELECT MAX(x.price) FROM products x WHERE x.category = p.category)",
+        "SELECT p.name FROM products p WHERE p.price > (SELECT AVG(x.price) FROM products x)"
+      ],
+      "correctSql": "SELECT p.name FROM products p WHERE p.price > (SELECT AVG(x.price) FROM products x WHERE x.category = p.category)",
+      "hint": "Свяжите внутреннюю категорию с внешней.",
+      "explanation": "Свяжите внутреннюю категорию с внешней.",
+      "checkSql": "",
+      "orderMatters": false
+    }
+  ]
+}

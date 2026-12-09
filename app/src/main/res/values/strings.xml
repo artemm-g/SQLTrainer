@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">SQL-тренажёр</string><string name="about">Об авторе</string><string name="progress">Прогресс</string>
+    <string name="back">Назад</string><string name="start">Перейти к заданиям</string><string name="execute">Выполнить</string>
+    <string name="hint">Подсказка</string><string name="show_options">Показать варианты</string><string name="hide_options">Скрыть варианты</string>
+    <string name="solution">Показать решение</string><string name="retry">Попробовать снова</string><string name="next">Следующее задание</string>
+    <string name="home">На главный экран</string><string name="schema">Учебная база</string><string name="settings">Настройки</string>
+    <string name="author_text">Индивидуальный проект на тему «SQL-тренажёр» по дисциплине «МДК.01.03 Разработка мобильных приложений».\n\nПроект подготовил студент Гомазков Артём Владимирович группы 405ИС-23.\n\nРуководитель проекта: Кусков Фёдор Витальевич.</string>
+    <string name="query_hint">Введите SQL-запрос…</string><string name="correct">Верно!</string><string name="incorrect">Ошибка:</string>
+    <string name="result">Результат</string><string name="completed">Пройдено %1$d из 9 тем</string><string name="task_title">Задание %1$d/%2$d</string>
+    <string name="search">Поиск темы</string><string name="skip">Пропустить задание</string>
+    <string name="admin_title">Меню администратора</string>
+    <string name="admin_pin_hint">Введите PIN-код</string>
+    <string name="admin_enter">Войти</string>
+    <string name="admin_wrong_pin">Неверный PIN-код</string>
+    <string name="admin_confirm">Подтвердить</string>
+    <string name="demo_active">Режим демонстрации включён</string>
+    <string name="demo_inactive">Обычный режим обучения</string>
+    <string name="demo_banner">ДЕМО-РЕЖИМ • учебный прогресс не изменяется</string>
+    <string name="demo_description">В демонстрационном режиме доступны все темы. Прогресс хранится отдельно от обычного обучения. Это локальный режим для показа приложения, а не защищённая авторизация.</string>
+    <string name="demo_unlock">Открыть все темы</string>
+    <string name="demo_seed">Загрузить демо-прогресс</string>
+    <string name="demo_seed_message">Заменить демонстрационный прогресс примером? Реальный прогресс останется без изменений.</string>
+    <string name="demo_clear">Очистить демо-прогресс</string>
+    <string name="demo_clear_message">Удалить только демонстрационные очки и задания?</string>
+    <string name="demo_exit">Вернуться в обычный режим</string>
+    <string name="demo_choose_task">Выбрать любое задание</string>
+    <string name="materials">Учебные материалы</string>
+    <string name="materials_intro">Продолжите изучение SQL с помощью проверенных ресурсов. Тренажёр работает офлайн; для открытия сайтов понадобится интернет. Синтаксис PostgreSQL может отличаться от SQLite.</string>
+    <string name="materials_open">Открыть в браузере ↗</string>
+    <string name="materials_no_browser">Не удалось открыть браузер</string>
+</resources>

@@ -1,0 +1,8 @@
+<resources>
+    <string name="sandbox">SQL-песочница</string>
+    <string name="sandbox_reset">Сбросить базу</string>
+    <string name="history">История запросов</string>
+    <string name="history_clear">Очистить историю</string>
+    <string name="achievements">Достижения</string>
+    <string name="reminders">Напоминания об обучении</string>
+</resources>

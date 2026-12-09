@@ -1,0 +1,6 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="54dp" android:background="@drawable/bg_card" android:padding="10dp" android:gravity="center_vertical" android:orientation="horizontal">
+    <TextView android:id="@+id/iconText" android:layout_width="30dp" android:layout_height="30dp" android:gravity="center" android:textSize="20sp"/>
+    <TextView android:id="@+id/topicName" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:paddingStart="8dp" android:paddingEnd="6dp" android:textColor="@color/text_primary" android:textSize="14sp"/>
+    <ProgressBar android:id="@+id/topicProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="66dp" android:layout_height="10dp" android:max="100" android:progressTint="@color/accent" android:progressBackgroundTint="@color/track"/>
+    <TextView android:id="@+id/percentText" android:layout_width="42dp" android:layout_height="wrap_content" android:gravity="end" android:textSize="12sp" android:textColor="@color/text_secondary"/>
+</LinearLayout>
