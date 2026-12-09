@@ -78,7 +78,7 @@ class MainActivity : AppCompatActivity() {
         text = s; textSize = size; setTextColor(color(if(secondary) R.color.text_secondary else R.color.text_primary)); if(bold) setTypeface(typeface,Typeface.BOLD); setLineSpacing(dp(2).toFloat(),1f)
     }
     private fun button(s: CharSequence, outline: Boolean = false, action: () -> Unit): AppCompatButton = AppCompatButton(this).apply {
-        text=s; isAllCaps=false; textSize=15f; setTextColor(color(R.color.white)); backgroundTintList=null; setBackgroundResource(if(outline) R.drawable.bg_outline else R.drawable.bg_button); minHeight=dp(48); minimumHeight=dp(48); setPadding(dp(12),dp(10),dp(12),dp(10)); setOnClickListener { if(!busy) action() }
+        text=s; isAllCaps=false; textSize=15f; setTextColor(color(if(outline) R.color.text_primary else R.color.white)); backgroundTintList=null; setBackgroundResource(if(outline) R.drawable.bg_outline else R.drawable.bg_button); minHeight=dp(48); minimumHeight=dp(48); setPadding(dp(12),dp(10),dp(12),dp(10)); setOnClickListener { if(!busy) action() }
     }
     private fun bottom(s: Int, outline: Boolean = false, action: () -> Unit) = add(footer,button(getString(s),outline,action),6)
     private fun panel(parent: LinearLayout = content, res: Int = R.drawable.bg_card): LinearLayout = LinearLayout(this).apply { orientation=LinearLayout.VERTICAL; setBackgroundResource(res); setPadding(dp(14),dp(14),dp(14),dp(14)); add(parent,this,10) }
@@ -224,7 +224,7 @@ class MainActivity : AppCompatActivity() {
         bottom(R.string.back) { goBack() }
     }
     private fun preview(name: String) { start("preview",name); try { table(engine.preview(name)) } catch(e: Exception) { add(content,text(e.message ?: getString(R.string.ui_oshibka_chteniya))) }; bottom(R.string.back) { schema(schemaFrom) } }
-    private fun settings() { start("settings",getString(R.string.settings)); if(store.demoMode) add(content,button(getString(R.string.admin_title),true) { adminLogin() }); add(content,text(getString(R.string.ui_progress_sohranyaetsya_na_ustroystve),16f)); add(content,button(getString(R.string.reminders),true) { reminders() }); add(content,button(getString(R.string.ui_sbrosit_progress_2),true) { AlertDialog.Builder(this).setTitle(getString(R.string.ui_sbrosit_progress)).setMessage(if(store.demoMode) getString(R.string.ui_budet_udalen_tolko_demonstracionnyy) else getString(R.string.ui_ochki_popytki_i_reshennye)).setNegativeButton(getString(R.string.ui_otmena),null).setPositiveButton(getString(R.string.ui_sbrosit)) { _,_ -> store.reset(); home() }.show() }); bottom(R.string.back) { home() } }
+    private fun settings() { start("settings",getString(R.string.settings)); if(store.demoMode) add(content,button(getString(R.string.admin_title),true) { adminLogin() }); add(content,text(getString(R.string.ui_progress_sohranyaetsya_na_ustroystve),16f)); add(content,button(getString(R.string.theme_button,themeName(ThemeSettings.mode(this))),true) { chooseTheme() }); add(content,button(getString(R.string.reminders),true) { reminders() }); add(content,button(getString(R.string.ui_sbrosit_progress_2),true) { AlertDialog.Builder(this).setTitle(getString(R.string.ui_sbrosit_progress)).setMessage(if(store.demoMode) getString(R.string.ui_budet_udalen_tolko_demonstracionnyy) else getString(R.string.ui_ochki_popytki_i_reshennye)).setNegativeButton(getString(R.string.ui_otmena),null).setPositiveButton(getString(R.string.ui_sbrosit)) { _,_ -> store.reset(); home() }.show() }); bottom(R.string.back) { home() } }
     private fun adminLogin() {
         hideKeyboard()
         val input = EditText(this).apply {
@@ -349,6 +349,13 @@ class MainActivity : AppCompatActivity() {
         }
         add(content,text(getString(R.string.ui_seriya_pravilnyh_otvetov_uchityvaets),12f,secondary=true))
         bottom(R.string.back) { progress() }
+    }
+    private fun themeName(mode: String): String = getString(when(mode) { ThemeSettings.LIGHT -> R.string.theme_light; ThemeSettings.SYSTEM -> R.string.theme_system; else -> R.string.theme_dark })
+    private fun chooseTheme() {
+        val modes=listOf(ThemeSettings.DARK,ThemeSettings.LIGHT,ThemeSettings.SYSTEM)
+        AlertDialog.Builder(this).setTitle(getString(R.string.theme_title))
+            .setSingleChoiceItems(modes.map { themeName(it) }.toTypedArray(),modes.indexOf(ThemeSettings.mode(this))) { dialog,which -> dialog.dismiss(); ThemeSettings.save(this,modes[which]) }
+            .setNegativeButton(getString(R.string.ui_otmena),null).show()
     }
     private fun reminders() {
         start("reminders",getString(R.string.reminders))

@@ -1,0 +1,7 @@
+<resources>
+    <string name="theme_title">Тема оформления</string>
+    <string name="theme_button">Тема оформления: %1$s</string>
+    <string name="theme_dark">Тёмная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_system">Как в системе</string>
+</resources>

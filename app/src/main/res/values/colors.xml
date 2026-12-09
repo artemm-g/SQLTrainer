@@ -1,9 +1,10 @@
 <resources>
-    <color name="background">#0B1530</color><color name="card">#101C3D</color><color name="accent">#2563EB</color>
-    <color name="success">#16A34A</color><color name="error">#8B1E2D</color><color name="text_primary">#F1F5F9</color>
-    <color name="text_secondary">#AABBD9</color><color name="border">#52658E</color><color name="track">#263656</color>
-    <color name="code_bg">#081226</color><color name="sql_keyword">#60A5FA</color><color name="sql_number">#22D3EE</color>
-    <color name="sql_string">#FDBA74</color><color name="gold">#FBBF24</color><color name="white">#FFFFFF</color>
-    <color name="error_stroke">#EF6577</color><color name="success_bg">#14532D</color><color name="cell_border">#334567</color>
-    <color name="outline_stroke">#7185B4</color><color name="ripple">#33FFFFFF</color>
+    <!-- Светлая палитра (тёмная лежит в values-night/colors.xml) -->
+    <color name="background">#F3F6FC</color><color name="card">#FFFFFF</color><color name="accent">#2563EB</color>
+    <color name="success">#15803D</color><color name="error">#FEE2E2</color><color name="text_primary">#0F172A</color>
+    <color name="text_secondary">#475569</color><color name="border">#94A3B8</color><color name="track">#E2E8F0</color>
+    <color name="code_bg">#EEF2F9</color><color name="sql_keyword">#1D4ED8</color><color name="sql_number">#0E7490</color>
+    <color name="sql_string">#C2410C</color><color name="gold">#B45309</color><color name="white">#FFFFFF</color>
+    <color name="error_stroke">#DC2626</color><color name="success_bg">#DCFCE7</color><color name="cell_border">#CBD5E1</color>
+    <color name="outline_stroke">#64748B</color><color name="ripple">#26000000</color>
 </resources>
