@@ -86,9 +86,6 @@ products (id PK, name, category, price, stock)
 
 По условиям проекта не добавлены сетевые API, аккаунты, серверная синхронизация, push и публикация в магазине. Полноценная оценка зависит от критериев преподавателя и защиты. В имени руководителя оставлен заполнитель [ФИО]; замените его в `app/src/main/res/values/strings.xml`.
 
-## Защита и GitHub
-
-См. [docs/defense.md](docs/defense.md) — чек-лист защиты, план пяти слайдов и демонстрации. Для GitHub создайте пустой репозиторий, выполните `git init`, `git add .`, `git commit -m "Initial SQL Trainer"`, добавьте remote и отправьте ветку. Либо воспользуйтесь VCS → Share Project on GitHub в Android Studio. Не публикуйте `local.properties`, ключи подписи и папки сборки.
 
 ## Версия 1.1: демонстрация и учебные материалы
 
